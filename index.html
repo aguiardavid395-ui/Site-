@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Automáticas | Meu Canal de Afiliado</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; padding: 20px; }
+        .header { text-align: center; padding: 30px; background: #232f3e; color: white; border-radius: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        
+        .card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; }
+        .card img { width: 100%; height: 200px; object-fit: contain; }
+        .price { font-size: 24px; color: #b12704; font-weight: bold; margin: 10px 0; }
+        .btn { display: block; background: #ffd814; color: #0f1111; text-decoration: none; padding: 12px; border-radius: 20px; font-weight: bold; border: 1px solid #fcd200; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🔥 Ofertas em Tempo Real</h1>
+    <p>Atualizado automaticamente via Planilha</p>
+</div>
+
+<div id="ofertas-container" class="grid">
+    <p style="text-align: center; grid-column: 1/-1;">Carregando ofertas...</p>
+</div>
+
+<script>
+    // URL da sua planilha em formato JSON (exemplo de estrutura)
+    // Você precisa publicar sua planilha na web como CSV ou usar a API do Google Sheets
+    const SHEET_URL = 'SUA_URL_DA_PLANILHA_AQUI';
+
+    async function carregarOfertas() {
+        try {
+            // Simulando a busca de dados da planilha
+            // Na prática, você usaria fetch(SHEET_URL)
+            const resposta = await fetch(SHEET_URL);
+            const dados = await resposta.json();
+
+            const container = document.getElementById('ofertas-container');
+            container.innerHTML = ''; // Limpa o "carregando"
+
+            dados.forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <small style="color: blue; font-weight: bold;">${item.Loja}</small>
+                        <img src="${item.Imagem}" alt="Produto">
+                        <h4 style="font-size: 14px; height: 40px; overflow: hidden;">${item.Titulo}</h4>
+                        <div class="price">R$ ${item.Preco}</div>
+                        <a href="${item.LinkAfiliado}" target="_blank" class="btn">VER NA LOJA</a>
+                    </div>
+                `;
+            });
+        } catch (erro) {
+            console.error("Erro ao carregar:", erro);
+        }
+    }
+
+    // Inicia a carga
+    // carregarOfertas(); 
+</script>
+
+</body>
+</html>
